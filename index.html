@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban Board Lite</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Kanban Board Lite</h1>
+  <input id="search" type="search" placeholder="Search cards" aria-label="Search cards">
+  <select id="filter" aria-label="Filter by label"></select>
+  <button id="clearDone" type="button">Clear done</button>
+  <span id="results" role="status"></span>
+</header>
+<section id="stats" aria-label="Board statistics"></section>
+<p class="hint">Drag cards, or focus one: arrow keys move it, Enter edits, Delete removes.</p>
+<main id="board"></main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <form id="form" method="dialog">
+    <h2 id="modalTitle">Edit card</h2>
+    <label>Title <input id="fTitle" required maxlength="100"></label>
+    <label>Description <textarea id="fDesc" rows="3"></textarea></label>
+    <div class="row">
+      <label>Due date <input id="fDue" type="date"></label>
+      <label>Label <select id="fLabel"></select></label>
+      <label>Column <select id="fColumn"></select></label>
+    </div>
+    <fieldset>
+      <legend>Checklist</legend>
+      <ul id="fList"></ul>
+      <div class="add"><input id="fItem" aria-label="New checklist item" placeholder="New item"><button id="addItem" type="button">Add item</button></div>
+    </fieldset>
+    <div class="actions">
+      <button id="delete" type="button" class="danger">Delete card</button>
+      <button id="cancel" type="button">Cancel</button>
+      <button class="primary">Save card</button>
+    </div>
+  </form>
+</dialog>
+<script src="js/app.js"></script>
+</body>
+</html>
